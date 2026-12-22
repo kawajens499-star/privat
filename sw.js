@@ -1,4 +1,4 @@
-const V='s-95458706a9';
+const V='s-752e664c5c';
 addEventListener('install',()=>skipWaiting());
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('s-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;const p=e.request.mode==='navigate'?new URL('./index.html',registration.scope).href:u.href.split(/[?#]/)[0];
